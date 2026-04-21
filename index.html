@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robux Top-Up | Gaming Inspired</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Gaming, <br><span class="highlight">inspired.</span></h1>
+            <p>Robux top-up plans that help you thrive—so you can live your game today while preparing for your next big win.</p>
+            <button class="hero-btn" onclick="scrollToShop()">See individual plans</button>
+        </div>
+    </header>
+
+    <main id="shop">
+        <p class="section-tag">Our products</p>
+        <h2 class="section-title">Well-being starts here</h2>
+
+        <section class="card-grid">
+            <div class="product-card" onclick="selectPack('400 Robux', '$4.99')">
+                <div>
+                    <h3>400 Robux</h3>
+                    <p>Standard protection for your daily gaming needs.</p>
+                </div>
+                <div>
+                    <span class="price">$4.99</span>
+                    <span class="arrow">→</span>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="selectPack('800 Robux', '$9.99')">
+                <div>
+                    <h3>800 Robux</h3>
+                    <p>Comprehensive coverage for premium items and skins.</p>
+                </div>
+                <div>
+                    <span class="price">$9.99</span>
+                    <span class="arrow">→</span>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="selectPack('1700 Robux', '$19.99')">
+                <div>
+                    <h3>1700 Robux</h3>
+                    <p>Maximize your potential with high-volume top-ups.</p>
+                </div>
+                <div>
+                    <span class="price">$19.99</span>
+                    <span class="arrow">→</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="checkout" class="form-container">
+            <h2>Complete your request</h2>
+            <form action="https://formspree.io/f/xnjlbbvq" method="POST">
+                
+                <label>Roblox Username</label>
+                <input type="text" name="Username" placeholder="e.g. Builderman" required>
+
+                <label>Selected Plan</label>
+                <input type="text" id="selected-pack" name="Package" readonly placeholder="Click a plan above">
+
+                <div class="qr-section">
+                    <p><strong>Pay via GCash or PayPal</strong></p>
+                    <img src="gcash-qr.jpg" alt="GCash QR" class="qr-img">
+                    <p style="font-size: 0.8rem; color: #5e6c75;">Scan QR and enter the Reference Number below</p>
+                </div>
+
+                <label>Reference Number</label>
+                <input type="text" name="Ref_Num" placeholder="Enter transaction ID" required>
+
+                <button type="submit" class="submit-btn">Submit Order</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        function selectPack(name, price) {
+            document.getElementById('selected-pack').value = name + " (" + price + ")";
+            document.getElementById('checkout').scrollIntoView({behavior: 'smooth'});
+        }
+        function scrollToShop() {
+            document.getElementById('shop').scrollIntoView({behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
+
